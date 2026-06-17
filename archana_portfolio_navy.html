@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archana S | ECE Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1B2A4A;
+      --navy-dk: #0F1B30;
+      --accent:  #F0A500;
+      --cream:   #F5F7FA;
+      --charcoal:#1E1E1E;
+      --mid:     #5C5C5C;
+      --rule:    #DDE3ED;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(245,247,250,0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 60px;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--navy); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 60px; }
+    .hero-left {
+      background: var(--navy);
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 80px 64px; position: relative; overflow: hidden;
+    }
+    .hero-left::after {
+      content: ''; position: absolute; bottom: -60px; right: -60px;
+      width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.04);
+    }
+    .hero-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; }
+    .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; color: #fff; line-height: 1.05; margin-bottom: 24px; }
+    .hero-name span { display: block; color: var(--accent); }
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.75); max-width: 380px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-cgpa { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 10px 20px; color: #fff; font-family: 'Space Mono', monospace; font-size: 0.85rem; margin-bottom: 40px; }
+    .hero-cgpa strong { color: var(--accent); font-size: 1.2rem; }
+    .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 28px; border-radius: 3px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; }
+    .btn-primary { background: var(--accent); color: var(--navy-dk); }
+    .btn-primary:hover { background: #d4900a; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.4); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+    .hero-right { background: var(--cream); display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; }
+    .contact-card { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+    .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 28px; color: var(--charcoal); }
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+    .contact-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .c-icon { width: 36px; height: 36px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 0.9rem; }
+    .c-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-bottom: 3px; }
+    .c-value { font-size: 0.95rem; color: var(--charcoal); font-weight: 500; }
+
+    /* SECTIONS */
+    section { padding: 100px 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 48px; }
+    .section-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--charcoal); margin-bottom: 48px; position: relative; padding-bottom: 20px; }
+    .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 48px; height: 3px; background: var(--accent); }
+
+    /* ABOUT */
+    #about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .about-text p { color: var(--mid); margin-bottom: 20px; font-size: 1rem; line-height: 1.9; }
+
+    /* EDUCATION */
+    #education { background: var(--cream); }
+    .edu-timeline { position: relative; }
+    .edu-timeline::before { content: ''; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
+    .edu-item { display: flex; gap: 32px; margin-bottom: 48px; position: relative; }
+    .edu-dot { width: 30px; height: 30px; background: var(--navy); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
+    .edu-dot svg { width: 14px; fill: #fff; }
+    .edu-body { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 28px 32px; flex: 1; }
+    .edu-year { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+    .edu-school { font-size: 0.9rem; color: var(--mid); }
+    .edu-score { display: inline-block; margin-top: 10px; background: var(--navy); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.75rem; padding: 4px 12px; border-radius: 2px; }
+
+    /* SKILLS */
+    #skills { background: #fff; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .skill-group h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { background: var(--cream); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 14px; font-size: 0.82rem; font-weight: 500; color: var(--charcoal); transition: all 0.2s; cursor: default; }
+    .tag:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* PROJECTS */
+    #projects { background: var(--cream); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .project-card { background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; }
+    .project-card:hover { box-shadow: 0 16px 40px rgba(27,42,74,0.12); transform: translateY(-4px); }
+    .project-header { background: var(--navy); padding: 28px 32px; }
+    .project-num { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 8px; }
+    .project-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .project-body { padding: 28px 32px; }
+    .project-body p { font-size: 0.9rem; color: var(--mid); line-height: 1.8; margin-bottom: 16px; }
+    .project-tech { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--navy); letter-spacing: 0.05em; }
+
+    /* ACHIEVEMENTS */
+    #achievements { background: #fff; }
+    .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .ach-list, .cert-list { list-style: none; }
+    .ach-list li, .cert-list li { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; font-size: 0.93rem; color: var(--mid); line-height: 1.7; }
+    .ach-list li::before, .cert-list li::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+    .ach-h { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+
+    /* INTERNSHIPS */
+    #internships { background: var(--cream); }
+    .intern-list { display: flex; flex-direction: column; gap: 24px; }
+    .intern-card { background: #fff; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 24px 32px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+    .intern-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+    .intern-card p { font-size: 0.9rem; color: var(--mid); }
+
+    /* PERSONAL */
+    #personal { background: var(--navy); }
+    #personal .section-eyebrow { color: var(--accent); }
+    #personal .section-title { color: #fff; }
+    #personal .section-title::after { background: var(--accent); }
+    .personal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .personal-block { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 28px 24px; }
+    .personal-block h3 { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .personal-block ul { list-style: none; }
+    .personal-block li { font-size: 0.88rem; color: rgba(255,255,255,0.8); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .personal-block li:last-child { border-bottom: none; }
+
+    /* FOOTER */
+    footer { background: var(--navy-dk); padding: 48px; text-align: center; }
+    footer p { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); }
+    footer strong { color: var(--accent); }
+
+    /* ANIMATIONS */
+    [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    [data-reveal].visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right, .hero-left { padding: 60px 32px; }
+      .about-grid, .skills-grid, .projects-grid, .ach-grid { grid-template-columns: 1fr; }
+      .personal-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 24px; }
+      .nav-links { gap: 16px; }
+      .container { padding: 0 24px; }
+    }
+    @media (max-width: 600px) {
+      .personal-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Archana S</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#internships">Internships</a></li>
+    <li><a href="#personal">Personal</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">ECE Graduate · CGPA 9.2</p>
+    <h1 class="hero-name">Archana<span>S.</span></h1>
+    <p class="hero-desc">Motivated Electronics & Communication Engineer with expertise in IoT, Programming, and Embedded Systems — seeking an entry-level role to apply technical knowledge and contribute to organizational growth.</p>
+    <div class="hero-cgpa"><strong>9.2</strong> CGPA &nbsp;·&nbsp; ECEIVelammal College of Engineering</div>
+    <div class="hero-cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#personal" class="btn btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="contact-card" data-reveal>
+      <h3>Get in Touch</h3>
+      <div class="contact-item">
+        <div class="c-icon">📱</div>
+        <div><div class="c-label">Phone</div><div class="c-value">91+ 7812837901</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">✉️</div>
+        <div><div class="c-label">Email</div><div class="c-value">sonaiarchana1@gmail.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div><div class="c-label">Address</div><div class="c-value">1/21, West Street, Karuvanur, Madurai</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🎂</div>
+        <div><div class="c-label">Date of Birth</div><div class="c-value">01 January 2006</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="section-eyebrow">Who I Am</p>
+    <h2 class="section-title">Profile</h2>
+    <div class="about-grid">
+      <div class="about-text" data-reveal>
+        <p>I am a motivated ECE Graduate with a CGPA of 9.2, skilled in Programming, IoT, and Embedded Systems. I am seeking an entry-level role in ECE to apply my technical expertise and contribute meaningfully to organizational growth.</p>
+        <p>My academic journey at ECEIVelammal College of Engineering and Technology has given me hands-on experience with real-world projects like Smart Water Monitoring Systems using IoT and Automated Water Surface Cleaning Robots — blending both hardware and software skills.</p>
+        <p>I am deeply passionate about Electronics Circuits, Communication Networks, and the Internet of Things — fields that sit at the intersection of innovation and real-world impact.</p>
+      </div>
+      <div data-reveal>
+        <div style="background:var(--cream);border:1px solid var(--rule);border-radius:8px;padding:36px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--accent);">Area of Interest</h3>
+          <ul style="list-style:none;margin-bottom:28px;">
+            <li style="padding:10px 0;border-bottom:1px solid var(--rule);color:var(--mid);font-size:.93rem;">⚡ Electronics Circuits</li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--rule);color:var(--mid);font-size:.93rem;">📡 Communication Networks</li>
+            <li style="padding:10px 0;color:var(--mid);font-size:.93rem;">🌐 Internet of Things</li>
+          </ul>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--accent);">Languages</h3>
+          <div class="skill-tags">
+            <span class="tag">Tamil (LSWR)</span>
+            <span class="tag">English (LSWR)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <p class="section-eyebrow">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-timeline">
+      <div class="edu-item" data-reveal>
+        <div class="edu-dot"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.5L3.89 11 12 6.5l8.11 4.5L12 15.5z"/></svg></div>
+        <div class="edu-body">
+          <div class="edu-year">2023 – 2027</div>
+          <div class="edu-degree">Bachelor of Engineering — ECE</div>
+          <div class="edu-school">ECEIVelammal College of Engineering and Technology</div>
+          <span class="edu-score">CGPA: 9.2 / 10</span>
+        </div>
+      </div>
+      <div class="edu-item" data-reveal>
+        <div class="edu-dot"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.5L3.89 11 12 6.5l8.11 4.5L12 15.5z"/></svg></div>
+        <div class="edu-body">
+          <div class="edu-year">2021 – 2023</div>
+          <div class="edu-degree">HSC — Higher Secondary</div>
+          <div class="edu-school">O.C.P.M Girls Higher Secondary School</div>
+          <span class="edu-score">Percentage: 95.16%</span>
+        </div>
+      </div>
+      <div class="edu-item" data-reveal>
+        <div class="edu-dot"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.5L3.89 11 12 6.5l8.11 4.5L12 15.5z"/></svg></div>
+        <div class="edu-body">
+          <div class="edu-year">2016 – 2021</div>
+          <div class="edu-degree">SSLC — Secondary</div>
+          <div class="edu-school">O.C.P.M Girls Higher Secondary School</div>
+          <span class="edu-score">Corona Pass</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <p class="section-eyebrow">What I Know</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div data-reveal>
+        <div class="skill-group">
+          <h3>Tech Skills</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Java</span>
+            <span class="tag">Pspice</span><span class="tag">Matlab</span><span class="tag">HTML & CSS</span>
+            <span class="tag">Verilog</span><span class="tag">Arduino</span><span class="tag">IoT</span><span class="tag">AutoCAD</span>
+          </div>
+        </div>
+      </div>
+      <div data-reveal>
+        <div class="skill-group">
+          <h3>Soft Skills</h3>
+          <div class="skill-tags">
+            <span class="tag">Teamwork</span><span class="tag">Time Management</span><span class="tag">Leadership</span>
+            <span class="tag">Effective Communication</span><span class="tag">Critical Thinking</span>
+            <span class="tag">Quick Learner</span><span class="tag">Self-motivated</span>
+            <span class="tag">Hard-working</span><span class="tag">Punctual</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <p class="section-eyebrow">What I've Built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-reveal>
+        <div class="project-header">
+          <div class="project-num">PROJECT 01</div>
+          <div class="project-title">Smart Water Monitoring System using IoT</div>
+        </div>
+        <div class="project-body">
+          <p>Developed a system for monitoring water quality using IoT sensors. Parameters such as pH, turbidity, and conductivity were measured in real time, enabling data-driven water management solutions.</p>
+          <div class="project-tech">Technologies: Arduino Software · IoT Sensors</div>
+        </div>
+      </div>
+      <div class="project-card" data-reveal>
+        <div class="project-header">
+          <div class="project-num">PROJECT 02</div>
+          <div class="project-title">Automated Water Surface Cleaning Robot</div>
+        </div>
+        <div class="project-body">
+          <p>Designed and implemented a robot to clean water surfaces efficiently, reducing manual effort in cleaning ponds and lakes. The robot uses AutoCAD-designed mechanical components.</p>
+          <div class="project-tech">Technologies: AutoCAD · Embedded Systems</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="container">
+    <p class="section-eyebrow">Recognition & Learning</p>
+    <h2 class="section-title">Achievements & Certifications</h2>
+    <div class="ach-grid">
+      <div data-reveal>
+        <p class="ach-h">Achievements</p>
+        <ul class="ach-list">
+          <li>Presented a technical paper on Automated Water Surface Cleaning Robot at Kamaraj College of Engineering and Technology, Virudhunagar.</li>
+          <li>Participated in Workshop at IIT Madras on the topic of Robotics and IoT.</li>
+          <li>Participated in Arduino project contest conducted by the department.</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <p class="ach-h">Certifications</p>
+        <ul class="cert-list">
+          <li>Completed NPTEL course on <strong>The Joy of Computing Using Python</strong>.</li>
+          <li>Attended workshop on <strong>Robotics and IoT at IIT Madras</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="internships">
+  <div class="container">
+    <p class="section-eyebrow">Work Experience</p>
+    <h2 class="section-title">Internships</h2>
+    <div class="intern-list">
+      <div class="intern-card" data-reveal>
+        <h3>Full Stack Developer Training</h3>
+        <p>Reccsar Private Limited, Madurai</p>
+      </div>
+      <div class="intern-card" data-reveal>
+        <h3>In-Plant Training</h3>
+        <p>Kudankulam Nuclear Power Plant, Tirunelveli</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="personal">
+  <div class="container">
+    <p class="section-eyebrow">More About Me</p>
+    <h2 class="section-title">Personal</h2>
+    <div class="personal-grid">
+      <div class="personal-block" data-reveal>
+        <h3>Strengths</h3>
+        <ul>
+          <li>Quick learner</li><li>Positive attitude</li><li>Self-motivated</li>
+          <li>Hard-working</li><li>Honest & responsible</li><li>Punctual & disciplined</li>
+        </ul>
+      </div>
+      <div class="personal-block" data-reveal>
+        <h3>Hobbies</h3>
+        <ul><li>🎵 Listening to music</li><li>🏏 Watching cricket</li><li>💡 Learning new skills</li></ul>
+      </div>
+      <div class="personal-block" data-reveal>
+        <h3>Languages</h3>
+        <ul><li>Tamil (LSWR)</li><li>English (LSWR)</li></ul>
+      </div>
+      <div class="personal-block" data-reveal>
+        <h3>Personal Details</h3>
+        <ul><li>DOB: 01 Jan 2006</li><li>Father: Sonaimuthu T</li><li>Place: Madurai</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & developed for <strong>Archana S</strong> · ECE Graduate · Madurai, Tamil Nadu</p>
+  <p style="margin-top:8px;">sonaiarchana1@gmail.com &nbsp;·&nbsp; 91+ 7812837901</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
